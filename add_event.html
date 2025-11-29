@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Event</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4/dist/full.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-100 p-4">
+  <h1 class="text-xl font-bold text-center p-4 text-orange-500">
+  Event Management System
+</h1>
+
+  <nav class="flex items-center justify-between bg-white rounded-xl p-3 mb-3">
+    <a class="link" href="index.html">← Back</a>
+    <h1 class="text-xl font-bold">Create Event</h1>
+    <a id="logout-link" href="auth/logout.php" class="hidden btn btn-sm btn-primary">Logout</a>
+  </nav>
+
+  <form action="api/add_event.php" method="post" class="bg-white p-6 rounded-xl shadow w-full max-w-xl mx-auto space-y-3">
+    <input name="title" class="input input-bordered w-full" placeholder="Title" required>
+    <input name="venue" class="input input-bordered w-full" placeholder="Venue">
+    <div class="grid md:grid-cols-2 gap-3">
+      <div>
+        <label class="text-sm">Starts at</label>
+        <input name="starts_at" type="datetime-local" class="input input-bordered w-full" required>
+      </div>
+      <div>
+        <label class="text-sm">Ends at (optional)</label>
+        <input name="ends_at" type="datetime-local" class="input input-bordered w-full">
+      </div>
+    </div>
+    <input name="capacity" type="number" min="1" class="input input-bordered w-full" placeholder="Capacity (optional)">
+    <textarea name="description" class="textarea textarea-bordered w-full" rows="4" placeholder="Description"></textarea>
+    <button class="btn btn-primary">Create</button>
+  </form>
+
+  <script>
+    // show logout if logged in (optional)
+    (async () => {
+      try {
+        const r = await fetch('auth/me.php', {credentials:'same-origin'});
+        const j = await r.json();
+        if (j.ok) document.getElementById('logout-link')?.classList.remove('hidden');
+        else window.location.href = 'login.html?error=login_required';
+      } catch { window.location.href = 'login.html?error=login_required'; }
+    })();
+  </script>
+</body>
+</html>

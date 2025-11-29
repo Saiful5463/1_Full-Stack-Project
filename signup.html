@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up • Event Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4/dist/full.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-100 flex flex-col">
+
+  <!-- Signup card -->
+  <main class="flex-1 flex items-center justify-center p-4">
+    
+    <form action="auth/signup.php" method="post"
+          class="bg-white w-full max-w-md p-6 rounded-xl shadow space-y-4">
+      <h1 class="text-xl font-bold text-center p-4 text-orange-500">
+  Event Management System
+</h1>
+      <h2 class="text-xl font-semibold">Create account</h2>
+
+      <input name="name" class="input input-bordered w-full"
+              placeholder="Full name" required>
+      <input name="email" type="email" class="input input-bordered w-full"
+              placeholder="Email" required>
+      <input name="password" type="password" class="input input-bordered w-full"
+              placeholder="Password (min 6)" required>
+
+      <button class="btn btn-primary w-full">Sign up</button>
+
+      <p class="text-sm text-center text-gray-600">
+        Already have an account?
+        <a class="link" href="login.html">Log in</a>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    // If already logged in, go home
+    (async () => {
+      try {
+        const r = await fetch('auth/me.php', { credentials: 'same-origin' });
+        const j = await r.json();
+        if (j.ok) location.href = 'index.html';
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

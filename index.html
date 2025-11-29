@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4/dist/full.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-3 bg-gray-100">
+  <h1 class="text-xl font-bold text-center p-4 text-orange-500">
+  Event Management System
+</h1>
+
+  <nav class="flex items-center justify-between bg-white rounded-xl p-3 mb-3">
+    <div class="flex items-center gap-3">
+      <h1 class="text-xl font-bold">Event Manager</h1>
+      <a class="btn btn-sm" href="add_event.html">+ Create Event</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <input id="q" class="input input-bordered input-sm" placeholder="Search events" />
+      <span id="whoami" class="hidden text-sm text-gray-600"></span>
+      <a id="logout-link" href="auth/logout.php" class="hidden btn btn-sm btn-primary">Logout</a>
+    </div>
+  </nav>
+
+  <section class="bg-white rounded-xl p-4">
+    <div id="events-list" class="grid md:grid-cols-3 gap-4">
+      <!-- cards -->
+    </div>
+    <p id="empty" class="hidden text-gray-500">No events.</p>
+  </section>
+
+  <script src="main.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
